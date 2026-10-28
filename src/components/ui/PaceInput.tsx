@@ -1,30 +1,34 @@
-import { useController, type Control, type FieldValues, type Path } from 'react-hook-form'
+import { useController, type Control, type FieldPathByValue, type FieldPathValue, type FieldValues, type UseControllerProps } from 'react-hook-form'
 import { useRef } from 'react'
 import clsx from 'clsx'
 
-interface PaceInputProps<T extends FieldValues> {
-  name: Path<T>
+type StringFieldPath<T extends FieldValues> =
+  | FieldPathByValue<T, string>
+  | FieldPathByValue<T, string | undefined>
+
+interface PaceInputProps<T extends FieldValues, TName extends StringFieldPath<T>> {
+  name: TName
   control: Control<T>
   label: string
   helperText?: string
-  rules?: object
+  rules?: UseControllerProps<T, TName>['rules']
 }
 
-export const PaceInput = <T extends FieldValues>({
+export const PaceInput = <T extends FieldValues, TName extends StringFieldPath<T>>({
   name,
   control,
   label,
   helperText,
   rules,
-}: PaceInputProps<T>) => {
+}: PaceInputProps<T, TName>) => {
   const {
     field,
     fieldState: { error, isTouched },
-  } = useController({
+  } = useController<T, TName>({
     name,
     control,
     rules,
-    defaultValue: '' as any,
+    defaultValue: '' as FieldPathValue<T, TName>,
   })
 
   // internal refs for focus management
@@ -32,7 +36,8 @@ export const PaceInput = <T extends FieldValues>({
   const secondRef = useRef<HTMLInputElement>(null)
 
   // parse "6:24" → { minutes: "6", seconds: "24" }
-  const [minutes = '', seconds = ''] = (field.value as string)?.split(':') ?? []
+  const [minutes = '', seconds = ''] =
+    (typeof field.value === 'string' ? field.value : '').split(':')
 
   const handleMinuteChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const val = e.target.value.replace(/\D/g, '').slice(0, 2)

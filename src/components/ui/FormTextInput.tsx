@@ -10,7 +10,7 @@ interface FormInputProps<T extends FieldValues> {
   unit?: string; // for metrics (e.g., "km", "bpm", "min/km")
   helperText?: string;
   optional?: boolean
-  rules?: RegisterOptions // Validation rules to pass from the parent
+  rules?: RegisterOptions<T, Path<T>> // Validation rules to pass from the parent
 }
 
 export const FormInput = <T extends FieldValues>({
