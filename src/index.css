@@ -8,6 +8,43 @@
   --color-brand-card: #1a1a1a;
   --color-brand-muted: #71717a;
   --color-brand-border: #27272a;
+
+--animate-dash: dash 4s linear infinite;
+--animate-step: step 0.7s linear infinite;
+
+--animate-scenery-slow: scenery-scroll 9s linear infinite;
+--animate-scenery-fast: scenery-scroll 5.5s linear infinite;
+
+@keyframes dash {
+  from { transform: translateX(-6rem); }
+  to   { transform: translateX(calc(100cqw + 6rem)); }
+}
+
+@keyframes step {
+  0% {
+    transform: translate(-0.85rem, 0) rotate(-10deg);
+    animation-timing-function: ease-out;
+  }
+  25% {
+    transform: translate(0.15rem, -0.75rem) rotate(18deg);
+    animation-timing-function: ease-in;
+  }
+  50% {
+    transform: translate(0.9rem, 0) rotate(6deg);
+    animation-timing-function: linear;
+  }
+  100% {
+    transform: translate(-0.85rem, 0) rotate(-10deg);
+  }
+}
+@keyframes scenery-scroll {
+  from {
+    transform: translateX(calc(100cqw + 6rem));
+  }
+  to {
+    transform: translateX(-6rem);
+  }
+}
 }
 :root {
   --text: #6b6375;

@@ -54,6 +54,7 @@ export const FormInput = <T extends FieldValues>({
           id={name}
           type={type}
           placeholder={placeholder}
+          required={!optional}
           // valueAsNumber for number inputs so RHF gets a number not a string
           onChange={(e) => {
             field.onChange(

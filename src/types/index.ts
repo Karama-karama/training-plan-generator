@@ -10,7 +10,7 @@ export interface RunnerProfile {
   availableDays: number;
   experienceLevel: 'beginner' | 'intermediate' | 'advanced';
   trainingPrefrence: 'indoor' | 'outdoor';
-  extraNotes: string;
+  extraNotes?: string;
 }
 
 export interface Run {
@@ -29,3 +29,12 @@ export interface TrainingWeek {
 }
 
 export type TrainingPlan = TrainingWeek[];
+
+export type Suggestion =
+  | { kind: 'shorter_distance'; goalRace: RunnerProfile['goalRace'] }
+  | { kind: 'later_date'; date: string; weeks: number }
+
+export type PlanResponse =
+  | { status: 'ready' | 'tight'; weeks: number; startDate: string;
+      warning?: string; plan: TrainingPlan }
+  | { status: 'not_recommended'; reasons: string[]; suggestions: Suggestion[] }
