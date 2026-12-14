@@ -1,6 +1,6 @@
 import type { RunnerProfile } from '../../src/types'
 
-export const PROMPT_VERSION = 'v1'
+export const PROMPT_VERSION = 'v2'
 
 const TAPER_WEEKS = { '5k': 1, '10k': 1, 'half-marathon': 2, 'marathon': 3 } as const
 
@@ -13,6 +13,7 @@ Rules:
 - Finish with the requested taper, and make the final week end with the race.
 - totalKm must equal the sum of that week's run distances.
 - If goalPace is given, derive tempo and interval targets from it.
+- On rest days use distanceKm 0 and targetPace null. Otherwise targetPace is a string like "5:30" (min/km).
 Output: a JSON array with exactly the requested number of weeks, each
 { weekNumber, totalKm, focus, runs: [{ day, type, distanceKm, targetPace, notes }] }
 where type is one of easy | tempo | long | intervals | rest.`

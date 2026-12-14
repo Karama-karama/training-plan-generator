@@ -1,40 +1,50 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { generateTrainingPlan } from '../services/planService'
-import type { RunnerProfile, TrainingPlan } from '../types'
+import type { PlanResponse, RunnerProfile } from '../types'
 
-type Status = 'idle' | 'loading' | 'success' | 'error'
+type Phase = 'idle' | 'loading' | 'success' | 'error'
 
 export const useTrainingPlan = () => {
-  const [plan, setPlan] = useState<TrainingPlan | null>(null)
-  const [status, setStatus] = useState<Status>('idle')
+  const [response, setResponse] = useState<PlanResponse | null>(null)
+  const [phase, setPhase] = useState<Phase>('idle')
   const [error, setError] = useState<string | null>(null)
+  const controller = useRef<AbortController | null>(null)
 
   const generate = async (profile: RunnerProfile) => {
-    setStatus('loading')
+    controller.current?.abort()
+    const requestController = new AbortController()
+    controller.current = requestController
+    setPhase('loading')
     setError(null)
     try {
-      const result = await generateTrainingPlan(profile)
-      setPlan(result)
-      setStatus('success')
+      const result = await generateTrainingPlan(profile, requestController.signal)
+      if (controller.current !== requestController) return
+      setResponse(result)
+      setPhase('success')
     } catch (e) {
+      if (requestController.signal.aborted || controller.current !== requestController) return
       setError(e instanceof Error ? e.message : 'Something went wrong')
-      setStatus('error')
+      setPhase('error')
     }
   }
 
   const reset = () => {
-    setPlan(null)
-    setStatus('idle')
+    controller.current?.abort()
+    controller.current = null
+    setResponse(null)
+    setPhase('idle')
     setError(null)
   }
+  const cancel = reset
 
   return {
-    plan,
-    status,
+    response,
+    phase,
     error,
-    isLoading: status === 'loading',
-    isSuccess: status === 'success',
+    isLoading: phase === 'loading',
+    isSuccess: phase === 'success',
     generate,
     reset,
+    cancel
   }
 }

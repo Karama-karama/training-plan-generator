@@ -3,9 +3,9 @@ import { z } from 'zod'
 export const RunSchema = z.object({
   day: z.string(),
   type: z.enum(['easy', 'tempo', 'long', 'intervals', 'rest']),
-  distanceKm: z.number().min(0),
-  targetPace: z.string().optional(),
-  notes: z.string(),
+  distanceKm: z.number().nullish().transform((v) => v ?? 0),
+  targetPace: z.string().nullish().transform((v) => v ?? undefined),
+  notes: z.string().nullish().transform((v) => v ?? ''),
 })
 
 export const TrainingPlanSchema = z

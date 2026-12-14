@@ -1,23 +1,23 @@
-import { useForm, type SubmitHandler } from "react-hook-form"
+import { useForm, type DefaultValues, type SubmitHandler } from "react-hook-form"
 import type { RunnerProfile } from "../../types"
 import { FormInput } from "../ui/FormTextInput"
 import { FormSelect } from "../ui/FormSelectInput"
 import { PaceInput } from "../ui/PaceInput"
 import { RaceTimeInput } from "../ui/RaceTimeInput"
-import { useTrainingPlan } from '../../hooks/useTrainingPlan'
-export default function TrainingInputForm (){
-  const { generate, plan } = useTrainingPlan()
-    const onSubmit: SubmitHandler<RunnerProfile> = (data) => {
-      generate(data)
-    }
-    console.log('plan:', plan)
+
+interface TrainingInputFormProps {
+  onSubmit: SubmitHandler<RunnerProfile>
+  defaultValues?: DefaultValues<RunnerProfile>
+}
+
+export default function TrainingInputForm ({ onSubmit, defaultValues }: TrainingInputFormProps) {
     const {
         handleSubmit,
         register,
         control,
         // watch,
         formState : {errors}
-    } = useForm<RunnerProfile> ()
+    } = useForm<RunnerProfile>({ defaultValues })
     return (
         <form onSubmit={handleSubmit(onSubmit)} className="training-form-wrapper flex flex-col gap-6">
             {/* Goal Race */}
@@ -103,7 +103,7 @@ export default function TrainingInputForm (){
       control={control}
       label="Goal Race Pace"
       helperText="Used to generate your threshold interval targets."
-      rules={{ required: 'optional' }}
+      rules={{ required: 'Please enter your goal pace' }}
     />
     <FormInput
         name="extraNotes"
@@ -116,7 +116,7 @@ export default function TrainingInputForm (){
 
       <button
         type="submit"
-        className="bg-white text-black font-medium rounded-lg px-6 py-3 hover:bg-zinc-200 transition-colors"
+        className="bg-brand-orange text-white font-bold rounded-lg px-6 py-3 hover:bg-zinc-200 transition-colors"
       >
         Generate My Plan →
       </button>

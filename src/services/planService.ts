@@ -1,12 +1,14 @@
-import type { RunnerProfile, TrainingPlan } from '../types'
+import type { PlanResponse, RunnerProfile } from '../types'
 
 export const generateTrainingPlan = async (
-  profile: RunnerProfile
-): Promise<TrainingPlan> => {
+  profile: RunnerProfile,
+  signal: AbortSignal
+): Promise<PlanResponse> => {
   const response = await fetch('/api/generate-plan', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(profile),
+    signal,
   })
 
   if (!response.ok) {
