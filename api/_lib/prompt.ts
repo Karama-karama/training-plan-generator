@@ -1,4 +1,4 @@
-import type { RunnerProfile } from '../../src/types'
+import { RunnerProfile } from "./types.js"
 
 export const PROMPT_VERSION = 'v2'
 
