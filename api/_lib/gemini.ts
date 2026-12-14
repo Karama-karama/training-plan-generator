@@ -1,4 +1,4 @@
-import { SYSTEM_PROMPT } from "./prompt.ts"
+import { SYSTEM_PROMPT } from "./prompt"
 
 export const callGemini = async (prompt: string): Promise<unknown> => {
   const apiKey = process.env.GEMINI_API_KEY
@@ -27,7 +27,13 @@ export const callGemini = async (prompt: string): Promise<unknown> => {
 
   if (!response.ok) throw new Error(`Gemini error ${response.status}`)
 
-  const data = await response.json()
+  const data = (await response.json()) as {
+    candidates?: Array<{
+      content?: { parts?: Array<{ text?: string }> }
+      finishReason?: string
+    }>
+    usageMetadata?: unknown
+  }
   const text = data.candidates?.[0]?.content?.parts?.[0]?.text
   if (!text) throw new Error('Empty response from Gemini')
     const candidate = data.candidates?.[0]
