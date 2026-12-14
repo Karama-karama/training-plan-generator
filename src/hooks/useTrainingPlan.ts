@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { generateTrainingPlan } from '../services/claudeService'
+import { generateTrainingPlan } from '../services/planService'
 import type { RunnerProfile, TrainingPlan } from '../types'
 
 type Status = 'idle' | 'loading' | 'success' | 'error'
