@@ -111,9 +111,7 @@ export default function TrainingInputForm (){
         label="Any important details to add ?"
         type="text"
         placeholder=""
-        rules={{
-          required: 'Optional'
-        }}
+        optional
         />
 
       <button

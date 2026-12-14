@@ -10,7 +10,7 @@ export interface RunnerProfile {
   availableDays: number;
   experienceLevel: 'beginner' | 'intermediate' | 'advanced';
   trainingPrefrence: 'indoor' | 'outdoor';
-  extraNotes: string;
+  extraNotes?: string;
 }
 
 export interface Run {

@@ -25,19 +25,3 @@ Plan length: exactly ${weeks} weeks.
 Taper: last ${TAPER_WEEKS[profile.goalRace as keyof typeof TAPER_WEEKS]} week(s).
 ${tight ? 'The time is short for this goal: be conservative, prioritise injury avoidance over ambition.' : ''}
 `
-// export const buildPrompt = (profile: RunnerProfile): string => `
-// You are an expert running coach. Generate a training plan for this runner:
-// ${JSON.stringify(profile, null, 2)}
-
-// Rules:
-// - Never schedule more runs than availableDays
-// - Week 1 close to current weeklyKm, build gradually
-// - Every 4th week is a recovery week (~20% less volume)
-// - Mix of easy, tempo, long and interval runs; long run on weekends
-// - If goalPace is provided, use it for tempo and interval targets
-
-// Return a JSON array of:
-// { weekNumber: number, totalKm: number, focus: string,
-//   runs: { day: string, type: "easy"|"tempo"|"long"|"intervals"|"rest",
-//           distanceKm: number, targetPace: string, notes: string }[] }
-// `
