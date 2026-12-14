@@ -83,43 +83,6 @@ var validateProfile = (b) => {
   return null;
 };
 
-// src/utils/feasibility.ts
-var REQUIREMENTS = {
-  "5k": { minWeeks: 4 },
-  "10k": { minWeeks: 8 },
-  "half-marathon": { minWeeks: 10 },
-  "marathon": { minWeeks: 16 }
-};
-var LEVEL_FACTOR = { beginner: 1.25, intermediate: 1, advanced: 0.75 };
-var MAX_PLAN_WEEKS = 20;
-var weeksUntil = (date5, today = /* @__PURE__ */ new Date()) => Math.floor((new Date(date5).getTime() - today.getTime()) / (7 * 24 * 3600 * 1e3));
-var weeksNeeded = (race, level) => Math.ceil(REQUIREMENTS[race].minWeeks * LEVEL_FACTOR[level]);
-var assessFeasibility = (p, today = /* @__PURE__ */ new Date()) => {
-  const weeks = weeksUntil(p.goalDate, today);
-  const needed = weeksNeeded(p.goalRace, p.experienceLevel);
-  const reasons = [];
-  if (weeks < needed * 0.75) {
-    reasons.push(`You have ${weeks} week(s) and a ${p.goalRace} usually needs about ${needed}.`);
-  }
-  if (reasons.length) {
-    return { status: "not_recommended", reasons, suggestions: buildSuggestions(p, weeks, today) };
-  }
-  return { status: weeks >= needed ? "ready" : "tight", weeks: Math.min(weeks, MAX_PLAN_WEEKS) };
-};
-var buildSuggestions = (p, weeks, today) => {
-  const out = [];
-  const order = ["5k", "10k", "half-marathon", "marathon"];
-  const fits = order.filter(
-    (r) => weeks >= weeksNeeded(r, p.experienceLevel)
-  );
-  const best = fits[fits.length - 1];
-  if (best && best !== p.goalRace) out.push({ kind: "shorter_distance", goalRace: best });
-  const needed = weeksNeeded(p.goalRace, p.experienceLevel);
-  const date5 = new Date(today.getTime() + needed * 7 * 24 * 3600 * 1e3);
-  out.push({ kind: "later_date", date: date5.toISOString().slice(0, 10), weeks: needed });
-  return out;
-};
-
 // node_modules/zod/v4/classic/external.js
 var external_exports = {};
 __export(external_exports, {
@@ -19861,7 +19824,7 @@ var WeekSchema = external_exports.object({
 });
 var makePlanSchema = (weeks) => external_exports.array(WeekSchema).length(weeks);
 
-// src/utils/inputChecks.tsx
+// api/_lib/inputChecks.ts
 var checkPlanRules = (plan, profile) => {
   const issues = [];
   plan.forEach((week, i) => {
@@ -19881,6 +19844,43 @@ var checkPlanRules = (plan, profile) => {
     issues.push("Week 1 starts far above the current weekly volume");
   }
   return issues;
+};
+
+// api/_lib/feasibility.ts
+var REQUIREMENTS = {
+  "5k": { minWeeks: 4 },
+  "10k": { minWeeks: 8 },
+  "half-marathon": { minWeeks: 10 },
+  "marathon": { minWeeks: 16 }
+};
+var LEVEL_FACTOR = { beginner: 1.25, intermediate: 1, advanced: 0.75 };
+var MAX_PLAN_WEEKS = 20;
+var weeksUntil = (date5, today = /* @__PURE__ */ new Date()) => Math.floor((new Date(date5).getTime() - today.getTime()) / (7 * 24 * 3600 * 1e3));
+var weeksNeeded = (race, level) => Math.ceil(REQUIREMENTS[race].minWeeks * LEVEL_FACTOR[level]);
+var assessFeasibility = (p, today = /* @__PURE__ */ new Date()) => {
+  const weeks = weeksUntil(p.goalDate, today);
+  const needed = weeksNeeded(p.goalRace, p.experienceLevel);
+  const reasons = [];
+  if (weeks < needed * 0.75) {
+    reasons.push(`You have ${weeks} week(s) and a ${p.goalRace} usually needs about ${needed}.`);
+  }
+  if (reasons.length) {
+    return { status: "not_recommended", reasons, suggestions: buildSuggestions(p, weeks, today) };
+  }
+  return { status: weeks >= needed ? "ready" : "tight", weeks: Math.min(weeks, MAX_PLAN_WEEKS) };
+};
+var buildSuggestions = (p, weeks, today) => {
+  const out = [];
+  const order = ["5k", "10k", "half-marathon", "marathon"];
+  const fits = order.filter(
+    (r) => weeks >= weeksNeeded(r, p.experienceLevel)
+  );
+  const best = fits[fits.length - 1];
+  if (best && best !== p.goalRace) out.push({ kind: "shorter_distance", goalRace: best });
+  const needed = weeksNeeded(p.goalRace, p.experienceLevel);
+  const date5 = new Date(today.getTime() + needed * 7 * 24 * 3600 * 1e3);
+  out.push({ kind: "later_date", date: date5.toISOString().slice(0, 10), weeks: needed });
+  return out;
 };
 
 // api/generate-plan.ts

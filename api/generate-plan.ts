@@ -1,10 +1,10 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node'
-import { buildUserPrompt, PROMPT_VERSION } from './_lib/prompt'
-import { callGemini } from './_lib/gemini'
-import { validateProfile } from './_lib/validate'
-import { assessFeasibility } from '../src/utils/feasibility'
+import { buildUserPrompt, PROMPT_VERSION } from './_lib/prompt.js'
+import { callGemini } from './_lib/gemini.js'
+import { validateProfile } from './_lib/validate.js'
 import { makePlanSchema } from '../src/schemas/plan'
-import { checkPlanRules } from '../src/utils/inputChecks'
+import { checkPlanRules } from './_lib/inputChecks.js'
+import { assessFeasibility } from './_lib/feasibility.js'
 export default async function handler(req: VercelRequest, res: VercelResponse) {
   if (req.method !== 'POST') {
     return res.status(405).json({ error: 'Method not allowed' }) 
