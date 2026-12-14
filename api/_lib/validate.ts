@@ -1,4 +1,4 @@
-import { RunnerProfile } from "./types"
+import { RunnerProfile } from "./types.js"
 
 export const validateProfile = (b: RunnerProfile): string | null => {
   if (!['5k', '10k', 'half-marathon', 'marathon'].includes(b?.goalRace)) return 'Invalid race'

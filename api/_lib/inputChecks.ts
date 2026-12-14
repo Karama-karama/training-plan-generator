@@ -1,4 +1,4 @@
-import type { TrainingPlan, RunnerProfile } from "./types"
+import type { TrainingPlan, RunnerProfile } from "./types.js"
 
 export const validators = {
   pace: {
