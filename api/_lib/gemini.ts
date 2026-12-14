@@ -1,4 +1,4 @@
-import { SYSTEM_PROMPT } from "./prompt.js"
+import { SYSTEM_PROMPT } from "./prompt"
 
 export const callGemini = async (prompt: string): Promise<unknown> => {
   const apiKey = process.env.GEMINI_API_KEY
